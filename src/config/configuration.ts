@@ -4,7 +4,7 @@
  */
 export default () => ({
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  port: parseInt(process.env.PORT ?? '3000', 10),
+  port: parseInt(process.env.PORT ?? '3001', 10),
 
   database: {
     url: process.env.DATABASE_URL,
@@ -37,5 +37,10 @@ export default () => ({
     provider: process.env.PAYMENT_PROVIDER,
     secretKey: process.env.PAYMENT_SECRET_KEY,
     webhookSecret: process.env.PAYMENT_WEBHOOK_SECRET,
+  },
+
+  email: {
+    provider: process.env.EMAIL_PROVIDER ?? 'mock',
+    apiKey: process.env.RESEND_API_KEY,
   },
 });

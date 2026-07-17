@@ -23,8 +23,8 @@ export const envValidationSchema = Joi.object({
   DB_NAME: Joi.string().default('afribiz'),
 
   // Auth (requis dès l'épic 1)
-  JWT_ACCESS_SECRET: Joi.string().min(32).optional(),
-  JWT_REFRESH_SECRET: Joi.string().min(32).optional(),
+  JWT_ACCESS_SECRET: Joi.string().min(32).required(),
+  JWT_REFRESH_SECRET: Joi.string().min(32).required(),
   JWT_ACCESS_TTL: Joi.string().default('15m'),
   JWT_REFRESH_TTL: Joi.string().default('30d'),
 
@@ -41,4 +41,11 @@ export const envValidationSchema = Joi.object({
   PAYMENT_PROVIDER: Joi.string().valid('paystack', 'flutterwave').optional(),
   PAYMENT_SECRET_KEY: Joi.string().optional(),
   PAYMENT_WEBHOOK_SECRET: Joi.string().optional(),
+
+  // Déploiement
+  FRONTEND_URL: Joi.string().uri().optional(),
+
+  // Email (épic 4.3)
+  EMAIL_PROVIDER: Joi.string().valid('mock', 'resend').default('mock'),
+  RESEND_API_KEY: Joi.string().optional(),
 });
