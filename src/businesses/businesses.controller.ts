@@ -31,6 +31,12 @@ export class BusinessesController {
     return this.businesses.search(query);
   }
 
+  /** Villes disponibles — route littérale, donc déclarée avant `@Get(':id')`. */
+  @Get('cities')
+  cities(@Query('country') country?: string) {
+    return this.businesses.listCities(country);
+  }
+
   // ---------- Vendeur (routes spécifiques AVANT :id) ----------
 
   @Get('mine')

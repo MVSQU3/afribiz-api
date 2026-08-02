@@ -44,8 +44,21 @@ export const envValidationSchema = Joi.object({
 
   // Déploiement
   FRONTEND_URL: Joi.string().uri().optional(),
+  // Nombre de reverse proxys traversés — voir main.ts. 0 = exposition directe.
+  TRUST_PROXY: Joi.number().integer().min(0).default(0),
 
-  // Email (épic 4.3)
+  // Email (épic 4.3) — avec le provider Resend, la clé et l'expéditeur
+  // deviennent obligatoires : sans eux les notifications partiraient dans le
+  // vide, et un email perdu ne se voit pas.
   EMAIL_PROVIDER: Joi.string().valid('mock', 'resend').default('mock'),
-  RESEND_API_KEY: Joi.string().optional(),
+  RESEND_API_KEY: Joi.string().when('EMAIL_PROVIDER', {
+    is: 'resend',
+    then: Joi.required(),
+    otherwise: Joi.optional(),
+  }),
+  EMAIL_FROM: Joi.string().when('EMAIL_PROVIDER', {
+    is: 'resend',
+    then: Joi.required(),
+    otherwise: Joi.optional(),
+  }),
 });

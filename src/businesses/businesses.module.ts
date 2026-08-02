@@ -6,6 +6,7 @@ import { BusinessesService } from './businesses.service';
 import { BusinessesController } from './businesses.controller';
 import { ImagesService } from './images.service';
 import { ImagesController } from './images.controller';
+import { SharePreviewController } from './share-preview.controller';
 import { AuthModule } from '../auth/auth.module';
 import { UsersModule } from '../users/users.module';
 
@@ -16,7 +17,7 @@ import { UsersModule } from '../users/users.module';
     UsersModule,
   ],
   providers: [BusinessesService, ImagesService],
-  controllers: [BusinessesController, ImagesController],
+  controllers: [BusinessesController, ImagesController, SharePreviewController],
   exports: [BusinessesService, TypeOrmModule],
 })
 export class BusinessesModule {}

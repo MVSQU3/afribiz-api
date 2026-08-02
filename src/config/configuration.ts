@@ -42,5 +42,16 @@ export default () => ({
   email: {
     provider: process.env.EMAIL_PROVIDER ?? 'mock',
     apiKey: process.env.RESEND_API_KEY,
+    from: process.env.EMAIL_FROM,
   },
+
+  /** URL publique du front, utilisée dans les liens envoyés par email. */
+  frontendUrl: process.env.FRONTEND_URL ?? 'http://localhost:5173',
+
+  /**
+   * Nombre de reverse proxys devant l'API (0 = exposition directe).
+   * Conditionne la lecture de X-Forwarded-For, dont dépend la limitation de
+   * débit pour identifier le vrai client.
+   */
+  trustProxy: parseInt(process.env.TRUST_PROXY ?? '0', 10),
 });

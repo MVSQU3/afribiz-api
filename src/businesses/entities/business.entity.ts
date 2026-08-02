@@ -96,6 +96,18 @@ export class Business {
   @Column({ type: 'text', nullable: true })
   moderationNote: string | null;
 
+  /**
+   * L'annonce a été modifiée après publication et attend une revérification.
+   *
+   * Elle **reste visible** entre-temps : retirer du catalogue une annonce
+   * légitime parce que son vendeur corrige une faute de frappe coûterait plus
+   * cher au produit que le risque couvert. La revérification a lieu a
+   * posteriori, et un rejet la repasse en brouillon.
+   */
+  @Index()
+  @Column({ default: false })
+  needsReview: boolean;
+
   @Column({ type: 'timestamp', nullable: true })
   publishedAt: Date | null;
 

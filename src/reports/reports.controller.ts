@@ -1,4 +1,5 @@
 import { Body, Controller, Param, ParseUUIDPipe, Post, UseGuards } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
@@ -6,6 +7,7 @@ import { Report } from './report.entity';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { User } from '../users/user.entity';
+import { THROTTLE_REPORT } from '../config/throttle';
 
 class CreateReportDto {
   @IsString()
@@ -22,6 +24,7 @@ export class ReportsController {
   ) {}
 
   @Post()
+  @Throttle(THROTTLE_REPORT)
   report(
     @CurrentUser() user: User,
     @Param('businessId', ParseUUIDPipe) businessId: string,

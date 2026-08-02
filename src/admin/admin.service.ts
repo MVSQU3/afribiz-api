@@ -23,22 +23,47 @@ export class AdminService {
 
   // ---------- Modération des listings ----------
 
+  /**
+   * File de modération : les annonces soumises **et** celles modifiées après
+   * publication. Ces dernières restent visibles du public en attendant — la
+   * revérification est a posteriori (voir `BusinessesService.update`).
+   */
   pendingBusinesses() {
     return this.businesses.find({
-      where: { status: BusinessStatus.PENDING },
+      where: [
+        { status: BusinessStatus.PENDING },
+        { status: BusinessStatus.PUBLISHED, needsReview: true },
+      ],
       relations: { images: true, seller: true },
       order: { createdAt: 'ASC' },
     });
   }
 
+  /** Une annonce est-elle en attente d'un premier examen ou d'une revérification ? */
+  private assertReviewable(business: Business) {
+    const reviewable =
+      business.status === BusinessStatus.PENDING ||
+      (business.status === BusinessStatus.PUBLISHED && business.needsReview);
+    if (!reviewable) {
+      throw new BadRequestException({
+        code: 'INVALID_STATUS',
+        message: 'Listing is not awaiting review',
+      });
+    }
+  }
+
   async approve(id: string) {
     const business = await this.businesses.findOneBy({ id });
     if (!business) throw new NotFoundException({ code: 'BUSINESS_NOT_FOUND', message: 'Not found' });
-    if (business.status !== BusinessStatus.PENDING) {
-      throw new BadRequestException({ code: 'INVALID_STATUS', message: 'Listing is not pending' });
+    this.assertReviewable(business);
+
+    // `publishedAt` n'est posé qu'à la première publication : le réécrire
+    // ferait remonter une simple correction en tête des annonces récentes.
+    if (business.status !== BusinessStatus.PUBLISHED) {
+      business.status = BusinessStatus.PUBLISHED;
+      business.publishedAt = new Date();
     }
-    business.status = BusinessStatus.PUBLISHED;
-    business.publishedAt = new Date();
+    business.needsReview = false;
     business.moderationNote = null;
     return this.businesses.save(business);
   }
@@ -46,10 +71,12 @@ export class AdminService {
   async reject(id: string, reason: string) {
     const business = await this.businesses.findOneBy({ id });
     if (!business) throw new NotFoundException({ code: 'BUSINESS_NOT_FOUND', message: 'Not found' });
-    if (business.status !== BusinessStatus.PENDING) {
-      throw new BadRequestException({ code: 'INVALID_STATUS', message: 'Listing is not pending' });
-    }
-    business.status = BusinessStatus.DRAFT; // Retour en draft pour corrections
+    this.assertReviewable(business);
+
+    // Rejeter une modification retire l'annonce du catalogue : c'est le seul
+    // moyen d'arrêter un contenu qui a dérivé après validation.
+    business.status = BusinessStatus.DRAFT;
+    business.needsReview = false;
     business.moderationNote = reason;
     return this.businesses.save(business);
   }

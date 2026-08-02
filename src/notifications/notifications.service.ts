@@ -17,7 +17,7 @@ export class NotificationsService {
     private readonly messagesRepo: Repository<Message>,
     @Inject('EMAIL_PROVIDER')
     private readonly emailProvider: NotificationChannel,
-  ) {}
+  ) { }
 
   @Cron(CronExpression.EVERY_5_MINUTES, { disabled: process.env.NODE_ENV === 'test' })
   async handleUnreadMessagesNotifications() {
