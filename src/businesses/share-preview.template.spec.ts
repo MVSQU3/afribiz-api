@@ -26,7 +26,7 @@ const base = {
   images: [
     {
       id: 'img-1',
-      url: 'https://res.cloudinary.com/demo/image/upload/v1/afribiz/photo.jpg',
+      url: 'https://res.cloudinary.com/demo/image/upload/v1/afriqueexit/photo.jpg',
       isPrimary: true,
       position: 0,
     },
@@ -39,7 +39,7 @@ const withOverrides = (overrides: Partial<Business>): Business => ({
 });
 
 describe("Aperçu de partage d'une annonce", () => {
-  const FRONT = 'https://afribiz.africa';
+  const FRONT = 'https://afriqueexit.africa';
 
   describe('échappement du contenu vendeur', () => {
     it('neutralise les caractères qui casseraient le HTML', () => {
@@ -113,7 +113,7 @@ describe("Aperçu de partage d'une annonce", () => {
   describe('image', () => {
     it('demande un 1200×630 en noir et blanc à Cloudinary', () => {
       expect(previewImageUrl(base)).toBe(
-        'https://res.cloudinary.com/demo/image/upload/w_1200,h_630,c_fill,e_grayscale,f_jpg,q_auto/v1/afribiz/photo.jpg',
+        'https://res.cloudinary.com/demo/image/upload/w_1200,h_630,c_fill,e_grayscale,f_jpg,q_auto/v1/afriqueexit/photo.jpg',
       );
     });
 
@@ -155,25 +155,25 @@ describe("Aperçu de partage d'une annonce", () => {
       expect(html).toContain(
         'name="twitter:card" content="summary_large_image"',
       );
-      expect(html).toContain('property="og:site_name" content="AfriBiz"');
+      expect(html).toContain('property="og:site_name" content="Afriqueexit"');
     });
 
     it('pointe vers l’URL du front, pas celle de l’API', () => {
       expect(html).toContain(
-        `content="https://afribiz.africa/businesses/${base.id}"`,
+        `content="https://afriqueexit.africa/businesses/${base.id}"`,
       );
       expect(html).toContain(
-        `<link rel="canonical" href="https://afribiz.africa/businesses/${base.id}" />`,
+        `<link rel="canonical" href="https://afriqueexit.africa/businesses/${base.id}" />`,
       );
     });
 
     it('supprime la barre finale de FRONTEND_URL', () => {
-      expect(buildBusinessPreview(base, 'https://afribiz.africa/')).toContain(
-        'https://afribiz.africa/businesses/',
+      expect(buildBusinessPreview(base, 'https://afriqueexit.africa/')).toContain(
+        'https://afriqueexit.africa/businesses/',
       );
       expect(
-        buildBusinessPreview(base, 'https://afribiz.africa/'),
-      ).not.toContain('afribiz.africa//businesses');
+        buildBusinessPreview(base, 'https://afriqueexit.africa/'),
+      ).not.toContain('afriqueexit.africa//businesses');
     });
 
     it('redirige le visiteur humain vers la vraie page', () => {
@@ -183,7 +183,7 @@ describe("Aperçu de partage d'une annonce", () => {
 
   it("produit un aperçu générique quand l'annonce est introuvable", () => {
     const html = renderDefaultPreview(FRONT);
-    expect(html).toContain('AfriBiz');
+    expect(html).toContain('Afriqueexit');
     expect(html).not.toContain('og:image');
   });
 });

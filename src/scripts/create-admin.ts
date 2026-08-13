@@ -1,6 +1,6 @@
 /**
  * Crée le premier compte admin.
- * Usage : npx ts-node src/scripts/create-admin.ts admin@afribiz.com +2250700000000 MotDePasseFort
+ * Usage : npx ts-node src/scripts/create-admin.ts admin@afriqueexit.com +2250700000000 MotDePasseFort
  */
 import 'dotenv/config';
 import * as bcrypt from 'bcryptjs';
@@ -29,7 +29,7 @@ async function main() {
         passwordHash: await bcrypt.hash(password, 12),
         role: UserRole.ADMIN,
         firstName: 'Admin',
-        lastName: 'AfriBiz',
+        lastName: 'Afriqueexit',
         country: 'CI',
         language: UserLanguage.FR,
         isVerified: true,

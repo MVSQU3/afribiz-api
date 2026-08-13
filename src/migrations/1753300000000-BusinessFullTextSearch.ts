@@ -7,7 +7,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  *
  * 1. `unaccent()` est déclarée STABLE, pas IMMUTABLE — Postgres refuse donc de
  *    l'utiliser directement dans une expression d'index. On passe par un
- *    wrapper immuable (`afribiz_unaccent`) qui fige le dictionnaire utilisé.
+ *    wrapper immuable (`afriqueexit_unaccent`) qui fige le dictionnaire utilisé.
  *    Sans accents normalisés, « supermarche » ne trouverait pas
  *    « supermarché », ce qui est rédhibitoire sur un catalogue francophone.
  *
@@ -22,7 +22,7 @@ export class BusinessFullTextSearch1753300000000 implements MigrationInterface {
     await queryRunner.query(`CREATE EXTENSION IF NOT EXISTS unaccent`);
 
     await queryRunner.query(`
-      CREATE OR REPLACE FUNCTION afribiz_unaccent(text)
+      CREATE OR REPLACE FUNCTION afriqueexit_unaccent(text)
       RETURNS text
       LANGUAGE sql
       IMMUTABLE
@@ -36,7 +36,7 @@ export class BusinessFullTextSearch1753300000000 implements MigrationInterface {
       USING GIN (
         to_tsvector(
           'french',
-          afribiz_unaccent(
+          afriqueexit_unaccent(
             coalesce("title", '') || ' ' ||
             coalesce("description", '') || ' ' ||
             coalesce("city", '')
@@ -48,7 +48,7 @@ export class BusinessFullTextSearch1753300000000 implements MigrationInterface {
 
   public async down(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`DROP INDEX IF EXISTS "IDX_businesses_fulltext"`);
-    await queryRunner.query(`DROP FUNCTION IF EXISTS afribiz_unaccent(text)`);
+    await queryRunner.query(`DROP FUNCTION IF EXISTS afriqueexit_unaccent(text)`);
     // L'extension n'est pas supprimée : d'autres objets pourraient en dépendre.
   }
 }

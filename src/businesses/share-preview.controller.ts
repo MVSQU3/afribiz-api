@@ -11,7 +11,7 @@ import {
  *
  * nginx aiguille ici les requêtes des crawlers (WhatsApp, Facebook, Telegram…)
  * sur `/businesses/:id` ; les humains continuent de recevoir la SPA. Voir
- * `afribiz-web/nginx.conf.template`.
+ * `afriqueexit-web/nginx.conf.template`.
  *
  * Aucune authentification : ces robots ne portent évidemment pas de jeton, et
  * l'endpoint n'expose que ce qui est déjà public sur une annonce publiée.

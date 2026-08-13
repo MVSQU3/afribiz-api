@@ -14,7 +14,7 @@ async function main() {
 
   const passwordHash = await bcrypt.hash('11111111', 12);
 
-  const urlsPath = 'c:\\Users\\Mvsqu3\\Desktop\\afribiz\\valide_cloudinary_url.txt';
+  const urlsPath = 'c:\\Users\\Mvsqu3\\Desktop\\Afriqueexit\\valide_cloudinary_url.txt';
   const urlsText = fs.readFileSync(urlsPath, 'utf8');
   const allUrls = urlsText.split('\n').map(l => l.trim()).filter(l => l.length > 0);
 
@@ -25,7 +25,7 @@ async function main() {
 
   console.log('--- Création de 3 Acheteurs ---');
   for (let i = 1; i <= 3; i++) {
-    const email = `acheteur${i}@afribiz.com`;
+    const email = `acheteur${i}@afriqueexit.com`;
     const user = userRepo.create({
       email,
       phone: `+2250000000${i}`,
@@ -48,7 +48,7 @@ async function main() {
 
   console.log('--- Création de 4 Vendeurs et Commerces ---');
   for (let i = 1; i <= 4; i++) {
-    const email = `vendeur${i}@afribiz.com`;
+    const email = `vendeur${i}@afriqueexit.com`;
     let user = await userRepo.findOneBy({ email });
     if (!user) {
       user = userRepo.create({

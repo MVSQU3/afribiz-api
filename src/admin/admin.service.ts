@@ -149,7 +149,7 @@ export class AdminService {
     if (!seller) {
       seller = await this.users.save(
         this.users.create({
-          email: dto.seller.email?.toLowerCase() ?? `seed-${e164.replace('+', '')}@afribiz.local`,
+          email: dto.seller.email?.toLowerCase() ?? `seed-${e164.replace('+', '')}@afriqueexit.local`,
           phone: e164,
           passwordHash: await bcrypt.hash(randomBytes(16).toString('hex'), 12),
           role: UserRole.SELLER,

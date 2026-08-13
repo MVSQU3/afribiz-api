@@ -20,7 +20,7 @@ export const envValidationSchema = Joi.object({
   DB_PORT: Joi.number().port().default(5432),
   DB_USER: Joi.string().default('postgres'),
   DB_PASSWORD: Joi.string().allow('').default('postgres'),
-  DB_NAME: Joi.string().default('afribiz'),
+  DB_NAME: Joi.string().default('afriqueexit'),
 
   // Auth (requis dès l'épic 1)
   JWT_ACCESS_SECRET: Joi.string().min(32).required(),

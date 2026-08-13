@@ -80,7 +80,7 @@ function formatAmount(value: string | number, country: string): string {
 /**
  * Image d'aperçu : 1200×630 est le format attendu par toutes les plateformes.
  * `f_jpg` est explicite — WhatsApp gère mal le WebP. Le noir et blanc est celui
- * du design system, l'aperçu doit rester reconnaissable comme AfriBiz.
+ * du design system, l'aperçu doit rester reconnaissable comme Afriqueexit.
  */
 export function previewImageUrl(business: Business): string | null {
   const image =
@@ -151,7 +151,7 @@ export function renderSharePreview(meta: PreviewMeta): string {
   <meta name="description" content="${description}" />
   <link rel="canonical" href="${url}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AfriBiz" />
+  <meta property="og:site_name" content="Afriqueexit" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${description}" />
@@ -161,7 +161,7 @@ export function renderSharePreview(meta: PreviewMeta): string {
 <body>
   <h1>${title}</h1>
   <p>${description}</p>
-  <p><a href="${url}">Voir l'annonce sur AfriBiz</a></p>
+  <p><a href="${url}">Voir l'annonce sur Afriqueexit</a></p>
 </body>
 </html>
 `;
@@ -170,7 +170,7 @@ export function renderSharePreview(meta: PreviewMeta): string {
 /** Aperçu générique — annonce introuvable, retirée, ou racine du site. */
 export function renderDefaultPreview(canonicalUrl: string): string {
   return renderSharePreview({
-    title: 'AfriBiz — Trouvez le business à reprendre en Afrique',
+    title: 'Afriqueexit — Trouvez le business à reprendre en Afrique',
     description:
       "Annonces vérifiées de cession d'entreprise en Afrique de l'Ouest : chiffres réels, contact direct avec le vendeur, six pays.",
     imageUrl: null,

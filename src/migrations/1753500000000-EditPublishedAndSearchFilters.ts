@@ -31,7 +31,7 @@ export class EditPublishedAndSearchFilters1753500000000 implements MigrationInte
     // Filtre par ville : comparaison normalisée (sans accent, sans casse), donc
     // index sur l'expression exacte utilisée par la requête.
     await queryRunner.query(
-      `CREATE INDEX "IDX_businesses_city_normalized" ON "businesses" (afribiz_unaccent(lower("city")))`,
+      `CREATE INDEX "IDX_businesses_city_normalized" ON "businesses" (afriqueexit_unaccent(lower("city")))`,
     );
   }
 

@@ -10,15 +10,15 @@ export const en = {
 
     Log in to your seller dashboard to reply.
 
-    The Afribiz Team
+    The Afriqueexit Team
   `,
 
-  passwordResetSubject: () => 'Reset your AfriBiz password',
+  passwordResetSubject: () => 'Reset your Afriqueexit password',
   passwordResetBody: (resetUrl: string, ttlMinutes: number) =>
     `
 Hello,
 
-You asked to reset the password of your AfriBiz account.
+You asked to reset the password of your Afriqueexit account.
 
 Click this link to choose a new password:
 ${resetUrl}
@@ -27,7 +27,7 @@ This link expires in ${ttlMinutes} minutes and can only be used once.
 
 If you did not make this request, ignore this message: your password stays unchanged.
 
-The AfriBiz Team
+The Afriqueexit Team
 `.trim(),
 
   newListingsSubject: (count: number, label: string) =>
@@ -57,7 +57,7 @@ ${listings
 Browse all listings: ${searchUrl}
 
 —
-You receive this email because you created an alert on AfriBiz.
+You receive this email because you created an alert on Afriqueexit.
 Stop receiving this alert: ${unsubscribeUrl}
 `.trim(),
 };

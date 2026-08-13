@@ -14,18 +14,18 @@ const data: AlertEmailData = {
       city: 'Abidjan',
       country: 'CI',
       price: '45 000 000 F CFA',
-      url: 'https://afribiz.africa/businesses/abc',
+      url: 'https://afriqueexit.africa/businesses/abc',
     },
     {
       title: 'Boulangerie artisanale',
       city: 'Bouaké',
       country: 'CI',
       price: '12 000 000 F CFA',
-      url: 'https://afribiz.africa/businesses/def',
+      url: 'https://afriqueexit.africa/businesses/def',
     },
   ],
-  searchUrl: 'https://afribiz.africa/search',
-  unsubscribeUrl: 'https://afribiz.africa/alerts/unsubscribe?token=xyz',
+  searchUrl: 'https://afriqueexit.africa/search',
+  unsubscribeUrl: 'https://afriqueexit.africa/alerts/unsubscribe?token=xyz',
 };
 
 describe("Email d'alerte", () => {

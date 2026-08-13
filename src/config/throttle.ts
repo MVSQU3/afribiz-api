@@ -42,3 +42,12 @@ export const THROTTLE_REPORT = { default: { ttl: HOUR, limit: 20 } };
 
 /** Rafraîchissement de jeton — appelé automatiquement par le front. */
 export const THROTTLE_REFRESH = { default: { ttl: MINUTE, limit: 30 } };
+
+/**
+ * Proposition à l'annuaire — le seul formulaire public qui écrit en base sans
+ * compte. Plus serré que le reste : sans identité derrière l'envoi, la file de
+ * modération est la première chose qu'un script noierait.
+ */
+export const THROTTLE_DIRECTORY_SUBMIT = {
+  default: { ttl: HOUR, limit: 10 },
+};

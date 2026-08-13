@@ -13,6 +13,7 @@ import { MessagesModule } from './messages/messages.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { FavoritesModule } from './favorites/favorites.module';
 import { AlertsModule } from './alerts/alerts.module';
+import { DirectoryModule } from './directory/directory.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import configuration from './config/configuration';
 import { envValidationSchema } from './config/env.validation';
@@ -43,6 +44,7 @@ import { dataSourceOptions } from './data-source';
     NotificationsModule,
     FavoritesModule,
     AlertsModule,
+    DirectoryModule,
     ScheduleModule.forRoot(),
   ],
   controllers: [AppController],

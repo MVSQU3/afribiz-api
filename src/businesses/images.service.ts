@@ -35,7 +35,7 @@ export class ImagesService {
     }
 
     const timestamp = Math.floor(Date.now() / 1000);
-    const folder = `afribiz/businesses/${businessId}`;
+    const folder = `afriqueexit/businesses/${businessId}`;
     // Paramètres signés, triés par ordre alphabétique
     const toSign = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
     const signature = createHash('sha1').update(toSign).digest('hex');

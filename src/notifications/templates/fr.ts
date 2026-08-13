@@ -10,15 +10,15 @@ export const fr = {
 
     Connectez-vous à votre espace vendeur pour y répondre.
 
-    L'équipe Afribiz
+    L'équipe Afriqueexit
   `,
 
-  passwordResetSubject: () => 'Réinitialisation de votre mot de passe AfriBiz',
+  passwordResetSubject: () => 'Réinitialisation de votre mot de passe Afriqueexit',
   passwordResetBody: (resetUrl: string, ttlMinutes: number) =>
     `
 Bonjour,
 
-Vous avez demandé à réinitialiser le mot de passe de votre compte AfriBiz.
+Vous avez demandé à réinitialiser le mot de passe de votre compte Afriqueexit.
 
 Cliquez sur ce lien pour choisir un nouveau mot de passe :
 ${resetUrl}
@@ -27,7 +27,7 @@ Ce lien expire dans ${ttlMinutes} minutes et ne peut servir qu'une seule fois.
 
 Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe reste inchangé.
 
-L'équipe AfriBiz
+L'équipe Afriqueexit
 `.trim(),
 
   newListingsSubject: (count: number, label: string) =>
@@ -57,7 +57,7 @@ ${listings
 Voir toutes les annonces : ${searchUrl}
 
 —
-Vous recevez cet email parce que vous avez créé une alerte sur AfriBiz.
+Vous recevez cet email parce que vous avez créé une alerte sur Afriqueexit.
 Ne plus recevoir cette alerte : ${unsubscribeUrl}
 `.trim(),
 };

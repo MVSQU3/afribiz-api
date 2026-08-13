@@ -25,10 +25,10 @@ const EDITABLE_STATUSES = [BusinessStatus.DRAFT, BusinessStatus.PENDING];
  * **caractère pour caractère** identique à celle du CREATE INDEX, sinon
  * Postgres ignore l'index GIN et repart en scan séquentiel.
  */
-const SEARCH_VECTOR = `to_tsvector('french', afribiz_unaccent(coalesce(b.title, '') || ' ' || coalesce(b.description, '') || ' ' || coalesce(b.city, '')))`;
+const SEARCH_VECTOR = `to_tsvector('french', afriqueexit_unaccent(coalesce(b.title, '') || ' ' || coalesce(b.description, '') || ' ' || coalesce(b.city, '')))`;
 
 /** `websearch_to_tsquery` accepte la syntaxe grand public : guillemets, OR, -mot. */
-const SEARCH_QUERY = `websearch_to_tsquery('french', afribiz_unaccent(:q))`;
+const SEARCH_QUERY = `websearch_to_tsquery('french', afriqueexit_unaccent(:q))`;
 
 /**
  * Le DTO ne porte-t-il qu'une répétition de l'existant ?
@@ -89,7 +89,7 @@ export function applyCriteria(
   // vendeur — « Abidjan », « abidjan », « Abidjan  » désignent le même endroit.
   // L'expression est celle de l'index IDX_businesses_city_normalized.
   if (criteria.city?.trim())
-    qb.andWhere('afribiz_unaccent(lower(b.city)) = afribiz_unaccent(lower(:city))', {
+    qb.andWhere('afriqueexit_unaccent(lower(b.city)) = afriqueexit_unaccent(lower(:city))', {
       city: criteria.city.trim(),
     });
 
@@ -362,7 +362,7 @@ export class BusinessesService {
       .createQueryBuilder('b')
       .select('MIN(b.city)', 'city')
       .where('b.status = :status', { status: BusinessStatus.PUBLISHED })
-      .groupBy('afribiz_unaccent(lower(b.city))')
+      .groupBy('afriqueexit_unaccent(lower(b.city))')
       .orderBy('MIN(b.city)', 'ASC');
 
     if (country) qb.andWhere('b.country = :country', { country });

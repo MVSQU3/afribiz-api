@@ -16,7 +16,7 @@ const suffix = Date.now().toString(36) + Math.floor(Math.random() * 1000);
 const rand = (n: number) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
 
 const seller = {
-  email: `seller-${suffix}@test.afribiz`,
+  email: `seller-${suffix}@test.afriqueexit`,
   phone: `+22507${rand(8)}`,
   password: 'motdepasse123',
   firstName: 'Test',
@@ -25,7 +25,7 @@ const seller = {
   language: 'fr',
 };
 const buyer = {
-  email: `buyer-${suffix}@test.afribiz`,
+  email: `buyer-${suffix}@test.afriqueexit`,
   phone: `+22506${rand(8)}`,
   password: 'motdepasse123',
   firstName: 'Test',
@@ -34,7 +34,7 @@ const buyer = {
   language: 'en',
 };
 
-describe('Parcours critiques AfriBiz (e2e)', () => {
+describe('Parcours critiques Afriqueexit (e2e)', () => {
   let app: INestApplication;
   let sellerToken: string;
   let buyerToken: string;
@@ -174,7 +174,7 @@ describe('Parcours critiques AfriBiz (e2e)', () => {
     it('l’admin approuve → published', async () => {
       // Promouvoir un compte admin à la volée via la DB
       const ds = app.get(DataSource);
-      const adminEmail = `admin-${suffix}@test.afribiz`;
+      const adminEmail = `admin-${suffix}@test.afriqueexit`;
       await http()
         .post('/auth/register')
         .send({ ...buyer, email: adminEmail, phone: `+22501${rand(8)}` })
